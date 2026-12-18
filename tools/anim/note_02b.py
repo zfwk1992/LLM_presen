@@ -6,10 +6,15 @@ from inside_transformer import Frame, inter, ORANGE, ORANGE_F, INK, GREY, W, H
 
 src, out, prev = sys.argv[1], sys.argv[2], sys.argv[3]
 write = len(sys.argv) > 4 and sys.argv[4] == "write"
-F = [np.asarray(f.convert("RGB")).copy() for f in ImageSequence.Iterator(Image.open(os.path.join(src, "02_embedding.gif")))][172:349]
+ALL = [np.asarray(f.convert("RGB")).copy() for f in ImageSequence.Iterator(Image.open(os.path.join(src, "02_embedding.gif")))]
+N_SRC = 360   # frame count of the 02_embedding.gif the indices below were picked from
+F = ALL[172:349]
 BOX = (860, 546, 1230, 640)
 region = np.stack([fr[BOX[1]:BOX[3], BOX[0]:BOX[2]] for fr in F])
 print("frames", len(F), "region min value (255 = empty in every frame):", int(region.min()))
+if len(ALL) != N_SRC or int(region.min()) != 255:
+    sys.exit("02_embedding.gif has %d frames (expected %d) or the note area is not empty: "
+             "the source was re-exported, pick the frame range 172:349 and BOX again" % (len(ALL), N_SRC))
 
 fr_ = Frame(0)
 fr_.rrect((BOX[0] + 1, BOX[1] + 1, BOX[2] - 1, BOX[3] - 1), 10, fill=ORANGE_F, outline=ORANGE, width=1.3)

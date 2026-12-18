@@ -1,4 +1,4 @@
-"""02c: how token vectors enter and flow through the Transformer. Same visual style as the other pages."""
+"""02d: how token vectors enter and flow through the Transformer. Same visual style as the other pages."""
 import os, sys, random
 from PIL import Image, ImageDraw, ImageFont
 import matplotlib
@@ -19,6 +19,9 @@ _f = {}
 def inter(size, w=400):
     k = ("i", size, w)
     if k not in _f:
+        if not os.path.exists(INTER):
+            raise SystemExit("Inter font missing: download the Inter variable font from Google Fonts "
+                             "and save it as " + INTER + " (see tools/anim/README.md)")
         f = ImageFont.truetype(INTER, round(size * S)); f.set_variation_by_axes([min(32, max(14, size)), w]); _f[k] = f
     return _f[k]
 def mono(size):
